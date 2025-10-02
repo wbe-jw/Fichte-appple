@@ -1,3 +1,317 @@
-git remote add origin https://github.com/<dein-user>/<repo-name>.git
-git branch -M main
-git push -u origin main
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Check, Sparkles, Users, Dumbbell, Heart, Leaf, Shield, Award, ChevronRight } from "lucide-react";
+
+// ---------- Helpers ----------
+interface SectionProps {
+  id?: string;
+  className?: string;
+  children: React.ReactNode;
+}
+const Section: React.FC<SectionProps> = ({ id, className = "", children }) => (
+  <section id={id} className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`.trim()}>
+    {children}
+  </section>
+);
+
+interface FeatureProps {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  children: React.ReactNode;
+}
+const Feature: React.FC<FeatureProps> = ({ icon: Icon, title, children }) => (
+  <Card className="rounded-2xl shadow-sm border border-gray-200/60 dark:border-gray-800/60">
+    <CardHeader className="space-y-1">
+      <div className="flex items-center gap-3 text-xl">
+        <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/40">
+          <Icon className="w-5 h-5" />
+        </div>
+        <CardTitle className="text-lg font-semibold tracking-tight">{title}</CardTitle>
+      </div>
+    </CardHeader>
+    <CardContent className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{children}</CardContent>
+  </Card>
+);
+
+// ---------- Content Data ----------
+const steps = [
+  { title: "Wähle deine Abteilung", text: "Fußball, Fitness, Turnen, Yoga, Badminton und mehr – alles unter einem Dach." },
+  { title: "Melde dich an", text: "Digital in wenigen Minuten. Keine Zettelwirtschaft, keine Überraschungen." },
+  { title: "Starte", text: "Komm vorbei, lerne dein Team kennen – und leg los." },
+];
+
+const faq = [
+  {
+    q: "Brauche ich Vorkenntnisse?",
+    a: "Nein. Vom Einsteiger bis zur Wettkampfstufe – unsere Trainer:innen holen dich dort ab, wo du stehst.",
+  },
+  {
+    q: "Gibt es Familien- oder Studententarife?",
+    a: "Ja, wir bieten ermäßigte Modelle für Familien, Studierende und Kinder/Jugendliche. Details erhältst du beim Abschluss.",
+  },
+  {
+    q: "Kann ich schnuppern?",
+    a: "Natürlich. Lerne uns kennen – ein unverbindliches Probetraining ist jederzeit möglich.",
+  },
+  {
+    q: "Wie kündige ich?",
+    a: "Transparent und fair – mit wenigen Klicks gemäß unserer Satzung/Fristen.",
+  },
+];
+
+const sportarten = [
+  { title: "Fußball", desc: "Von Jugend bis Herren/Damen – Teamgeist inklusive." },
+  { title: "Fitness", desc: "Kurse & Open Gym – stärker, beweglicher, gesünder." },
+  { title: "Kinderturnen", desc: "Bewegung, Spaß, Motorik – spielerisch wachsen." },
+  { title: "Yoga", desc: "Atmen, fokussieren, ankommen – für alle Levels." },
+  { title: "Badminton", desc: "Schnell, präzise, taktisch – Einzel & Doppel." },
+  { title: "Leichtathletik", desc: "Laufen, Springen, Werfen – Technik & Ausdauer." },
+];
+
+// ---------- Page ----------
+export default function LandingTSVFichte() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white">
+      {/* Nav */}
+      <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-black/40 border-b border-gray-200/60 dark:border-gray-800/60">
+        <Section className="flex h-16 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5" />
+            <span className="font-semibold tracking-tight">TSV Fichte</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#features" className="hover:opacity-70">Highlights</a>
+            <a href="#sportarten" className="hover:opacity-70">Sportarten</a>
+            <a href="#preise" className="hover:opacity-70">Preise</a>
+            <a href="#faq" className="hover:opacity-70">FAQ</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" className="hidden sm:inline-flex" asChild>
+              <a href="#preise">Mitglied werden</a>
+            </Button>
+            <Button className="rounded-xl" asChild>
+              <a href="https://tsvfichte.org" target="_blank" rel="noreferrer">Zur Website</a>
+            </Button>
+          </div>
+        </Section>
+      </header>
+
+      {/* Hero */}
+      <Section className="py-20 sm:py-28">
+        <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
+              Mitgliedschaft TSV Fichte
+              <span className="block text-gray-500 dark:text-gray-400">Sport neu gedacht.</span>
+            </h1>
+            <p className="mt-6 text-lg text-gray-600 dark:text-gray-300 max-w-xl">
+              Stell dir vor, du öffnest die Schachtel. Kein Kabelsalat. Keine Kompromisse. Nur pure Möglichkeiten. Werde Teil einer Community, die verbindet – auf dem Platz, in der Halle und darüber hinaus.
+            </p>
+            <div className="mt-8 flex items-center gap-3">
+              <Button size="lg" className="rounded-2xl px-6 bg-emerald-600 hover:bg-emerald-700 text-white" asChild>
+                <a href="#preise">Jetzt Mitglied werden</a>
+              </Button>
+              <Button size="lg" variant="ghost" className="rounded-2xl" asChild>
+                <a href="#features">Mehr erfahren</a>
+              </Button>
+            </div>
+            <div className="mt-8 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+              <div className="flex items-center gap-2"><Shield className="w-4 h-4" /> Fair & transparent</div>
+              <div className="flex items-center gap-2"><Leaf className="w-4 h-4" /> Gesundheit inklusive</div>
+              <div className="flex items-center gap-2"><Award className="w-4 h-4" /> Anerkannte Qualität</div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative">
+            <div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-emerald-50 to-gray-100 dark:from-emerald-950 dark:to-gray-900 shadow-inner overflow-hidden">
+              <div className="absolute inset-0 grid grid-cols-3 gap-3 p-6">
+                {["Teamgeist","Bewegung","Balance","Power","Fokus","Freude","Tempo","Technik","Miteinander"].map((t,i)=> (
+                  <div key={i} className="rounded-2xl flex items-center justify-center text-sm sm:text-base bg-white/70 dark:bg-black/40 border border-gray-200/60 dark:border-gray-800/60">
+                    {t}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </Section>
+
+      {/* Features */}
+      <Section id="features" className="py-12 sm:py-20">
+        <div className="grid md:grid-cols-3 gap-6">
+          <Feature icon={Dumbbell} title="Vielfalt wie nie zuvor">
+            Von Fußball bis Yoga – alles in einem Paket. Wechsle Kurse flexibel, finde deinen Rhythmus.
+          </Feature>
+          <Feature icon={Users} title="Community integriert">
+            Echte Menschen, echte Teams, echtes Miteinander. Triff Gleichgesinnte und wachse gemeinsam.
+          </Feature>
+          <Feature icon={Heart} title="Gesundheit im Fokus">
+            Bewegung, Coaching, Regeneration – nachhaltig gut für Körper und Kopf.
+          </Feature>
+        </div>
+      </Section>
+
+      {/* Sportarten Grid */}
+      <Section id="sportarten" className="py-12 sm:py-16">
+        <div className="flex items-end justify-between mb-6">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Dein Programm</h2>
+          <a href="#preise" className="text-sm inline-flex items-center gap-1 hover:opacity-80">Jetzt starten <ChevronRight className="w-4 h-4" /></a>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {sportarten.map((s, i) => (
+            <Card key={i} className="rounded-2xl border border-gray-200/60 dark:border-gray-800/60 hover:shadow-md transition-shadow">
+              <CardHeader>
+                <CardTitle className="text-lg">{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-gray-600 dark:text-gray-300">{s.desc}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* How it works */}
+      <Section className="py-12 sm:py-20">
+        <div className="rounded-3xl bg-gray-50 dark:bg-gray-900 border border-gray-200/60 dark:border-gray-800/60 p-6 sm:p-10">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6">So einfach wie ein Produkt-Launch</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {steps.map((s, idx) => (
+              <div key={idx} className="space-y-3">
+                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                  <div className="w-6 h-6 rounded-full bg-white dark:bg-black border border-gray-200/60 dark:border-gray-800/60 flex items-center justify-center">{idx+1}</div>
+                  Schritt {idx+1}
+                </div>
+                <h3 className="text-lg font-semibold">{s.title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Preise */}
+      <Section id="preise" className="py-12 sm:py-20">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-semibold tracking-tight">Ein Preis. Viele Möglichkeiten.</h2>
+          <p className="mt-3 text-gray-600 dark:text-gray-300">Transparente Beiträge, faire Konditionen und Rabatte für Familien & Studierende.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <div className="text-sm text-gray-500 dark:text-gray-400">Einsteiger</div>
+              <CardTitle className="text-2xl">Schnuppern</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-600 dark:text-gray-300">Unverbindlich testen und die Community kennenlernen.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> 1–2 Probetrainings</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> Beratung & Kurs-Empfehlung</li>
+              </ul>
+              <Button className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white" asChild>
+                <a href="https://tsvfichte.org" target="_blank" rel="noreferrer">Probetraining anfragen</a>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl border-2 border-emerald-600 dark:border-emerald-500">
+            <CardHeader>
+              <div className="text-sm text-gray-500 dark:text-gray-400">Beliebt</div>
+              <CardTitle className="text-2xl">Mitgliedschaft</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-600 dark:text-gray-300">Zugang zu Abteilungen, Kursen & Teams – alles in einem Verein.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> Alle Sportarten deiner Abteilung</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> Community-Events & Turniere</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> Ermäßigungen für Familien & Studierende</li>
+              </ul>
+              <Button className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white" asChild>
+                <a href="https://tsvfichte.org" target="_blank" rel="noreferrer">Jetzt Mitglied werden</a>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <div className="text-sm text-gray-500 dark:text-gray-400">Flex</div>
+              <CardTitle className="text-2xl">Kurse & Packs</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-600 dark:text-gray-300">Passe dein Training an deinen Alltag an – ohne Bindung.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> 10er-Karten & Workshops</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5" /> Saison-Highlights</li>
+              </ul>
+              <Button className="w-full rounded-xl border-emerald-600 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400" variant="outline" asChild>
+                <a href="https://tsvfichte.org" target="_blank" rel="noreferrer">Angebote ansehen</a>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+        <p className="mt-4 text-center text-xs text-gray-500 dark:text-gray-400">*Konkrete Beiträge variieren je nach Abteilung/Modell. Details beim Abschluss.</p>
+      </Section>
+
+      {/* Testimonials */}
+      <Section className="py-12 sm:py-20">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1,2,3].map((i)=>(
+            <Card key={i} className="rounded-2xl">
+              <CardContent className="pt-6">
+                <p className="text-sm leading-relaxed">„Ich bin für das Training gekommen und für die Menschen geblieben. Es fühlt sich wirklich wie eine zweite Heimat an."</p>
+                <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">— Vereinsmitglied</div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* FAQ */}
+      <Section id="faq" className="py-12 sm:py-20">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6">Häufige Fragen</h2>
+          <div className="divide-y divide-gray-200/60 dark:divide-gray-800/60">
+            {faq.map((f, idx) => (
+              <details key={idx} className="group py-4">
+                <summary className="cursor-pointer list-none flex items-center justify-between text-base font-medium">
+                  {f.q}
+                  <span className="ml-4 text-gray-400 group-open:rotate-90 transition-transform">›</span>
+                </summary>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* CTA */}
+      <Section className="py-16">
+        <div className="rounded-3xl bg-gradient-to-br from-emerald-50 to-gray-100 dark:from-emerald-950 dark:to-gray-900 border border-emerald-100 dark:border-emerald-900/40 p-8 text-center">
+          <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">Bereit, die Schachtel zu öffnen?</h3>
+          <p className="mt-3 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Kein Kabelsalat. Keine Kompromisse. Nur du, dein Team und ein Verein, der dich weiterbringt.</p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <Button size="lg" className="rounded-2xl px-6 bg-emerald-600 hover:bg-emerald-700 text-white" asChild>
+              <a href="https://tsvfichte.org" target="_blank" rel="noreferrer">Jetzt Mitglied werden</a>
+            </Button>
+            <Button size="lg" variant="ghost" className="rounded-2xl" asChild>
+              <a href="#sportarten">Sportarten entdecken</a>
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="py-10 border-t border-gray-200/60 dark:border-gray-800/60 text-sm text-gray-500 dark:text-gray-400">
+        <Section className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>© {new Date().getFullYear()} TSV Fichte. Alle Rechte vorbehalten.</div>
+          <div className="flex items-center gap-6">
+            <a href="https://tsvfichte.org" target="_blank" rel="noreferrer" className="hover:opacity-80">tsvfichte.org</a>
+            <a href="#" className="hover:opacity-80">Impressum</a>
+            <a href="#" className="hover:opacity-80">Datenschutz</a>
+          </div>
+        </Section>
+      </footer>
+    </div>
+  );
+}
+
