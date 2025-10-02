@@ -1,0 +1,332 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">import React from "react";</p>
+<p class="p1">import { motion } from "framer-motion";</p>
+<p class="p1">import { Button } from "@/components/ui/button";</p>
+<p class="p1">import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";</p>
+<p class="p1">import { Check, Sparkles, Users, Dumbbell, Heart, Leaf, Shield, Award, ChevronRight } from "lucide-react";</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------- Helpers ----------</p>
+<p class="p1">interface SectionProps {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id?: string;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>className?: string;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>children: React.ReactNode;</p>
+<p class="p1">}</p>
+<p class="p1">const Section: React.FC&lt;SectionProps&gt; = ({ id, className = "", children }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id={id} className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`.trim()}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">interface FeatureProps {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>icon: React.ComponentType&lt;{ className?: string }&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title: string;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>children: React.ReactNode;</p>
+<p class="p1">}</p>
+<p class="p1">const Feature: React.FC&lt;FeatureProps&gt; = ({ icon: Icon, title, children }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;Card className="rounded-2xl shadow-sm border border-gray-200/60 dark:border-gray-800/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;CardHeader className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="flex items-center gap-3 text-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Icon className="w-5 h-5" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;CardTitle className="text-lg font-semibold tracking-tight"&gt;{title}&lt;/CardTitle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;CardContent className="text-sm leading-relaxed text-gray-600 dark:text-gray-300"&gt;{children}&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/Card&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------- Content Data ----------</p>
+<p class="p1">const steps = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Wähle deine Abteilung", text: "Fußball, Fitness, Turnen, Yoga, Badminton und mehr – alles unter einem Dach." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Melde dich an", text: "Digital in wenigen Minuten. Keine Zettelwirtschaft, keine Überraschungen." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Starte", text: "Komm vorbei, lerne dein Team kennen – und leg los." },</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const faq = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q: "Brauche ich Vorkenntnisse?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a: "Nein. Vom Einsteiger bis zur Wettkampfstufe – unsere Trainer:innen holen dich dort ab, wo du stehst.",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q: "Gibt es Familien- oder Studententarife?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a: "Ja, wir bieten ermäßigte Modelle für Familien, Studierende und Kinder/Jugendliche. Details erhältst du beim Abschluss.",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q: "Kann ich schnuppern?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a: "Natürlich. Lerne uns kennen – ein unverbindliches Probetraining ist jederzeit möglich.",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q: "Wie kündige ich?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a: "Transparent und fair – mit wenigen Klicks gemäß unserer Satzung/Fristen.",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const sportarten = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Fußball", desc: "Von Jugend bis Herren/Damen – Teamgeist inklusive." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Fitness", desc: "Kurse &amp; Open Gym – stärker, beweglicher, gesünder." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Kinderturnen", desc: "Bewegung, Spaß, Motorik – spielerisch wachsen." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Yoga", desc: "Atmen, fokussieren, ankommen – für alle Levels." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Badminton", desc: "Schnell, präzise, taktisch – Einzel &amp; Doppel." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: "Leichtathletik", desc: "Laufen, Springen, Werfen – Technik &amp; Ausdauer." },</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------- Page ----------</p>
+<p class="p1">export default function LandingTSVFichte() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Nav */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-black/40 border-b border-gray-200/60 dark:border-gray-800/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;Section className="flex h-16 items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Sparkles className="w-5 h-5" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="font-semibold tracking-tight"&gt;TSV Fichte&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;nav className="hidden md:flex items-center gap-6 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#features" className="hover:opacity-70"&gt;Highlights&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#sportarten" className="hover:opacity-70"&gt;Sportarten&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#preise" className="hover:opacity-70"&gt;Preise&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#faq" className="hover:opacity-70"&gt;FAQ&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Button variant="ghost" className="hidden sm:inline-flex" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;a href="#preise"&gt;Mitglied werden&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Button className="rounded-xl" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer"&gt;Zur Website&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/Section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Hero */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section className="py-20 sm:py-28"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid lg:grid-cols-2 gap-10 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Mitgliedschaft TSV Fichte</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="block text-gray-500 dark:text-gray-400"&gt;Sport neu gedacht.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="mt-6 text-lg text-gray-600 dark:text-gray-300 max-w-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Stell dir vor, du öffnest die Schachtel. Kein Kabelsalat. Keine Kompromisse. Nur pure Möglichkeiten. Werde Teil einer Community, die verbindet – auf dem Platz, in der Halle und darüber hinaus.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="mt-8 flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Button size="lg" className="rounded-2xl px-6 bg-emerald-600 hover:bg-emerald-700 text-white" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#preise"&gt;Jetzt Mitglied werden&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Button size="lg" variant="ghost" className="rounded-2xl" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#features"&gt;Mehr erfahren&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="mt-8 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center gap-2"&gt;&lt;Shield className="w-4 h-4" /&gt; Fair &amp; transparent&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center gap-2"&gt;&lt;Leaf className="w-4 h-4" /&gt; Gesundheit inklusive&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center gap-2"&gt;&lt;Award className="w-4 h-4" /&gt; Anerkannte Qualität&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/motion.div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-emerald-50 to-gray-100 dark:from-emerald-950 dark:to-gray-900 shadow-inner overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="absolute inset-0 grid grid-cols-3 gap-3 p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{["Teamgeist","Bewegung","Balance","Power","Fokus","Freude","Tempo","Technik","Miteinander"].map((t,i)=&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div key={i} className="rounded-2xl flex items-center justify-center text-sm sm:text-base bg-white/70 dark:bg-black/40 border border-gray-200/60 dark:border-gray-800/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{t}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/motion.div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Features */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section id="features" className="py-12 sm:py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Feature icon={Dumbbell} title="Vielfalt wie nie zuvor"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Von Fußball bis Yoga – alles in einem Paket. Wechsle Kurse flexibel, finde deinen Rhythmus.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Feature&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Feature icon={Users} title="Community integriert"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Echte Menschen, echte Teams, echtes Miteinander. Triff Gleichgesinnte und wachse gemeinsam.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Feature&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Feature icon={Heart} title="Gesundheit im Fokus"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Bewegung, Coaching, Regeneration – nachhaltig gut für Körper und Kopf.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Feature&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Sportarten Grid */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section id="sportarten" className="py-12 sm:py-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-end justify-between mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl sm:text-3xl font-semibold tracking-tight"&gt;Dein Programm&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#preise" className="text-sm inline-flex items-center gap-1 hover:opacity-80"&gt;Jetzt starten &lt;ChevronRight className="w-4 h-4" /&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{sportarten.map((s, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card key={i} className="rounded-2xl border border-gray-200/60 dark:border-gray-800/60 hover:shadow-md transition-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;CardTitle className="text-lg"&gt;{s.title}&lt;/CardTitle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardContent className="text-sm text-gray-600 dark:text-gray-300"&gt;{s.desc}&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* How it works */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section className="py-12 sm:py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="rounded-3xl bg-gray-50 dark:bg-gray-900 border border-gray-200/60 dark:border-gray-800/60 p-6 sm:p-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6"&gt;So einfach wie ein Produkt-Launch&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{steps.map((s, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div key={idx} className="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="w-6 h-6 rounded-full bg-white dark:bg-black border border-gray-200/60 dark:border-gray-800/60 flex items-center justify-center"&gt;{idx+1}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Schritt {idx+1}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-lg font-semibold"&gt;{s.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p className="text-sm text-gray-600 dark:text-gray-300"&gt;{s.text}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Preise */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section id="preise" className="py-12 sm:py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-3xl font-semibold tracking-tight"&gt;Ein Preis. Viele Möglichkeiten.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="mt-3 text-gray-600 dark:text-gray-300"&gt;Transparente Beiträge, faire Konditionen und Rabatte für Familien &amp; Studierende.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card className="rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="text-sm text-gray-500 dark:text-gray-400"&gt;Einsteiger&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardTitle className="text-2xl"&gt;Schnuppern&lt;/CardTitle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardContent className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600 dark:text-gray-300"&gt;Unverbindlich testen und die Community kennenlernen.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;ul className="space-y-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; 1–2 Probetrainings&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; Beratung &amp; Kurs-Empfehlung&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Button className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer"&gt;Probetraining anfragen&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card className="rounded-2xl border-2 border-emerald-600 dark:border-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="text-sm text-gray-500 dark:text-gray-400"&gt;Beliebt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardTitle className="text-2xl"&gt;Mitgliedschaft&lt;/CardTitle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardContent className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600 dark:text-gray-300"&gt;Zugang zu Abteilungen, Kursen &amp; Teams – alles in einem Verein.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;ul className="space-y-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; Alle Sportarten deiner Abteilung&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; Community-Events &amp; Turniere&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; Ermäßigungen für Familien &amp; Studierende&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Button className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer"&gt;Jetzt Mitglied werden&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card className="rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="text-sm text-gray-500 dark:text-gray-400"&gt;Flex&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardTitle className="text-2xl"&gt;Kurse &amp; Packs&lt;/CardTitle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardHeader&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;CardContent className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600 dark:text-gray-300"&gt;Passe dein Training an deinen Alltag an – ohne Bindung.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;ul className="space-y-2 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; 10er-Karten &amp; Workshops&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li className="flex gap-2"&gt;&lt;Check className="w-4 h-4 mt-0.5" /&gt; Saison-Highlights&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Button className="w-full rounded-xl border-emerald-600 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400" variant="outline" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer"&gt;Angebote ansehen&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p className="mt-4 text-center text-xs text-gray-500 dark:text-gray-400"&gt;*Konkrete Beiträge variieren je nach Abteilung/Modell. Details beim Abschluss.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Testimonials */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section className="py-12 sm:py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{[1,2,3].map((i)=&gt;(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card key={i} className="rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;CardContent className="pt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p className="text-sm leading-relaxed"&gt;„Ich bin für das Training gekommen und für die Menschen geblieben. Es fühlt sich wirklich wie eine zweite Heimat an."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="mt-4 text-sm text-gray-500 dark:text-gray-400"&gt;— Vereinsmitglied&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/CardContent&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* FAQ */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section id="faq" className="py-12 sm:py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-3xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6"&gt;Häufige Fragen&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="divide-y divide-gray-200/60 dark:divide-gray-800/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{faq.map((f, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;details key={idx} className="group py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;summary className="cursor-pointer list-none flex items-center justify-between text-base font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{f.q}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span className="ml-4 text-gray-400 group-open:rotate-90 transition-transform"&gt;›&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p className="mt-2 text-sm text-gray-600 dark:text-gray-300"&gt;{f.a}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* CTA */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Section className="py-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="rounded-3xl bg-gradient-to-br from-emerald-50 to-gray-100 dark:from-emerald-950 dark:to-gray-900 border border-emerald-100 dark:border-emerald-900/40 p-8 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 className="text-2xl sm:text-3xl font-semibold tracking-tight"&gt;Bereit, die Schachtel zu öffnen?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="mt-3 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"&gt;Kein Kabelsalat. Keine Kompromisse. Nur du, dein Team und ein Verein, der dich weiterbringt.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="mt-6 flex items-center justify-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Button size="lg" className="rounded-2xl px-6 bg-emerald-600 hover:bg-emerald-700 text-white" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer"&gt;Jetzt Mitglied werden&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Button size="lg" variant="ghost" className="rounded-2xl" asChild&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;a href="#sportarten"&gt;Sportarten entdecken&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Footer */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;footer className="py-10 border-t border-gray-200/60 dark:border-gray-800/60 text-sm text-gray-500 dark:text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;Section className="flex flex-col sm:flex-row items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;© {new Date().getFullYear()} TSV Fichte. Alle Rechte vorbehalten.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://tsvfichte.org" target="_blank" rel="noreferrer" className="hover:opacity-80"&gt;tsvfichte.org&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" className="hover:opacity-80"&gt;Impressum&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" className="hover:opacity-80"&gt;Datenschutz&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/Section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">}</p>
+</body>
+</html>
